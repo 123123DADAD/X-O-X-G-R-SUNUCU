@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>XoX · GİRİŞ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .dark-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #1a0505 0%, #000 100%);
+            z-index: 0;
+        }
+
+        .flame-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+            transform: rotate(180deg);
+        }
+
+        .flame {
+            position: absolute;
+            top: 0;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff4500, #ff6600, #ffaa00, transparent);
+            border-radius: 0 0 50% 50%;
+            animation: flameFall 1.5s infinite alternate ease-in-out;
+            opacity: 0.7;
+            filter: blur(2px);
+        }
+
+        .flame:nth-child(1) { left: 5%; height: 70%; animation-delay: 0s; width: 14px; }
+        .flame:nth-child(2) { left: 15%; height: 90%; animation-delay: 0.3s; width: 10px; }
+        .flame:nth-child(3) { left: 25%; height: 60%; animation-delay: 0.6s; width: 16px; }
+        .flame:nth-child(4) { left: 35%; height: 85%; animation-delay: 0.9s; width: 12px; }
+        .flame:nth-child(5) { left: 45%; height: 75%; animation-delay: 1.2s; width: 11px; }
+        .flame:nth-child(6) { left: 55%; height: 95%; animation-delay: 0.4s; width: 13px; }
+        .flame:nth-child(7) { left: 65%; height: 65%; animation-delay: 0.7s; width: 15px; }
+        .flame:nth-child(8) { left: 75%; height: 88%; animation-delay: 1s; width: 10px; }
+        .flame:nth-child(9) { left: 85%; height: 72%; animation-delay: 0.2s; width: 14px; }
+        .flame:nth-child(10) { left: 95%; height: 80%; animation-delay: 0.8s; width: 12px; }
+        .flame:nth-child(11) { left: 10%; height: 78%; animation-delay: 0.5s; width: 11px; }
+        .flame:nth-child(12) { left: 30%; height: 82%; animation-delay: 1.1s; width: 13px; }
+        .flame:nth-child(13) { left: 50%; height: 90%; animation-delay: 0.1s; width: 12px; }
+        .flame:nth-child(14) { left: 70%; height: 68%; animation-delay: 0.6s; width: 15px; }
+        .flame:nth-child(15) { left: 90%; height: 85%; animation-delay: 0.9s; width: 11px; }
+
+        @keyframes flameFall {
+            0% { transform: scaleY(0.8) translateY(0); opacity: 0.5; }
+            100% { transform: scaleY(1.3) translateY(20px); opacity: 1; }
+        }
+
+        .xox-title {
+            position: relative;
+            font-size: clamp(60px, 15vw, 160px);
+            font-weight: 900;
+            color: #f00;
+            text-shadow: 0 0 100px rgba(255, 0, 0, 0.9), 0 0 200px rgba(255, 0, 0, 0.4);
+            letter-spacing: 0.2em;
+            z-index: 5;
+            animation: xoxDrop 2s ease forwards;
+            font-family: 'Courier New', monospace;
+            opacity: 0;
+            margin-bottom: 40px;
+            transform: translateY(-200px);
+        }
+
+        @keyframes xoxDrop {
+            0% { opacity: 0; transform: translateY(-200px) scale(0.5); }
+            60% { opacity: 1; transform: translateY(10px) scale(1.1); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .xox-title span {
+            display: inline-block;
+            animation: xoxGlow 1.5s infinite alternate;
+        }
+
+        .xox-title span:nth-child(1) { animation-delay: 0s; }
+        .xox-title span:nth-child(2) { animation-delay: 0.5s; }
+        .xox-title span:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes xoxGlow {
+            0% { text-shadow: 0 0 60px rgba(255, 0, 0, 0.4); }
+            100% { text-shadow: 0 0 120px #f00; }
+        }
+
+        .sub-title {
+            position: relative;
+            font-size: clamp(18px, 3vw, 40px);
+            font-weight: 700;
+            color: #a22;
+            text-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+            letter-spacing: 0.2em;
+            z-index: 5;
+            animation: subFade 2s ease 1.5s forwards;
+            opacity: 0;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        @keyframes subFade {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .giris-btn {
+            position: relative;
+            font-size: clamp(24px, 4vw, 50px);
+            font-weight: 900;
+            color: #f00;
+            background: transparent;
+            border: 3px solid #f00;
+            padding: 16px 50px;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 10;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            animation: btnPulse 2s infinite alternate, btnFade 2s ease 2.5s forwards;
+            opacity: 0;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+        }
+
+        .giris-btn:hover,
+        .giris-btn:focus-visible {
+            background: #f00;
+            color: #000;
+            box-shadow: 0 0 80px rgba(255, 0, 0, 0.6);
+            transform: scale(1.05);
+            outline: none;
+        }
+
+        @keyframes btnPulse {
+            0% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.2); }
+            100% { box-shadow: 0 0 80px rgba(255, 0, 0, 0.6); }
+        }
+
+        @keyframes btnFade {
+            0% { opacity: 0; transform: scale(0.7); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .sub-footer {
+            position: absolute;
+            bottom: 20px;
+            color: #411;
+            font-size: 12px;
+            letter-spacing: 4px;
+            z-index: 1;
+            opacity: 0.3;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            .xox-title { font-size: 50px; }
+            .sub-title { font-size: 18px; }
+            .giris-btn { font-size: 20px; padding: 12px 30px; }
+            .flame { width: 6px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="dark-bg" aria-hidden="true"></div>
+
+        <div class="flame-container" aria-hidden="true">
+            <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+            <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+            <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+            <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+            <div class="flame"></div><div class="flame"></div><div class="flame"></div>
+        </div>
+
+        <div class="xox-title" aria-label="XoX">
+            <span aria-hidden="true">X</span>
+            <span aria-hidden="true">O</span>
+            <span aria-hidden="true">X</span>
+        </div>
+
+        <div class="sub-title">SUNUCUMUZA GİRİŞ</div>
+
+        <a href="https://discord.gg/jBcgdhqhW" target="_blank" rel="noopener noreferrer" class="giris-btn">GİRİŞ</a>
+
+        <div class="sub-footer">XoX · 303 · KANUNSUZ</div>
+    </main>
+</body>
+</html>
